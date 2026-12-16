@@ -1,0 +1,251 @@
+/* FjordMetal — brand colours taken from the logo:
+   deep navy background, icy light-blue accent, white type.
+   Images are optional: every slot falls back to a plain colour block. */
+
+:root {
+  --navy: #0d2b55;
+  --navy-dark: #081d3c;
+  --ice: #a9cbee;
+  --accent: #3f82c9;
+  --text: #1c2733;
+  --text-light: #51606f;
+  --bg: #ffffff;
+  --bg-alt: #f2f6fb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+/* Hero: photo with dark overlay; plain navy gradient if the photo is missing */
+.hero {
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(160deg, rgba(13, 43, 85, 0.82) 0%, rgba(8, 29, 60, 0.9) 100%),
+    url("img/hero.webp");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-align: center;
+  padding: 5rem 1.5rem 5.5rem;
+}
+
+.hero-logo {
+  width: 140px;
+  height: 140px;
+  border-radius: 18px;
+  margin-bottom: 1.75rem;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  max-width: 40rem;
+  margin: 0 auto 1rem;
+}
+
+.hero-sub {
+  color: var(--ice);
+  max-width: 38rem;
+  margin: 0 auto 2rem;
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.9rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Sections */
+section {
+  padding: 4rem 1.5rem;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+
+section.alt {
+  max-width: none;
+  background: var(--bg-alt);
+}
+
+section.alt > * {
+  max-width: 59rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Metals section: brushed-aluminium texture under a light wash;
+   plain light background if the texture is missing */
+#metals {
+  background-image:
+    linear-gradient(rgba(242, 246, 251, 0.93), rgba(242, 246, 251, 0.93)),
+    url("img/texture.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+h2 {
+  font-size: 1.7rem;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+
+section p {
+  max-width: 44rem;
+  color: var(--text-light);
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  background: var(--bg);
+  border: 1px solid #dde7f2;
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+/* Card photos: plain navy-tone blocks when the file is missing */
+.card-img {
+  height: 150px;
+  background-color: var(--navy);
+  background-size: cover;
+  background-position: center;
+}
+
+.img-sourcing {
+  background-color: #16407a;
+  background-image: url("img/sourcing.webp");
+}
+
+.img-quality {
+  background-color: #0d2b55;
+  background-image: url("img/quality.webp");
+}
+
+.img-logistics {
+  background-color: #275e9c;
+  background-image: url("img/logistics.webp");
+}
+
+.card h3 {
+  color: var(--navy);
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+
+/* Grades list */
+.grades {
+  list-style: none;
+  margin: 1.25rem 0 1.5rem;
+  max-width: 44rem;
+}
+
+.grades li {
+  padding: 0.65rem 0 0.65rem 1.6rem;
+  border-bottom: 1px solid #dde7f2;
+  position: relative;
+}
+
+.grades li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 1.15rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Buttons */
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  border-radius: 6px;
+}
+
+.button:hover {
+  background: #336cab;
+}
+
+.button-outline {
+  background: transparent;
+  border: 1.5px solid var(--ice);
+  color: var(--ice);
+}
+
+.button-outline:hover {
+  background: rgba(169, 203, 238, 0.15);
+}
+
+.contact-note {
+  font-size: 0.92rem;
+  margin-top: 1.5rem;
+}
+
+#contact {
+  text-align: center;
+}
+
+#contact p {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 1.75rem;
+}
+
+/* Footer */
+footer {
+  background: var(--navy-dark);
+  color: var(--ice);
+  text-align: center;
+  padding: 1.75rem 1.5rem;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: var(--ice);
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 3.25rem 1.25rem 3.75rem;
+  }
+  section {
+    padding: 2.75rem 1.25rem;
+  }
+}
