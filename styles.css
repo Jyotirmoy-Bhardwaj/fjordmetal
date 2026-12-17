@@ -44,14 +44,17 @@ body {
   gap: 1rem;
   flex-wrap: wrap;
   padding: 0.7rem 1.5rem;
-  background: var(--navy-dark);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
 }
 
 .nav-brand {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: #fff;
+  color: var(--navy);
   text-decoration: none;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -69,14 +72,14 @@ body {
 }
 
 .nav-links a {
-  color: var(--ice);
+  color: var(--text);
   text-decoration: none;
   font-size: 0.92rem;
   font-weight: 600;
 }
 
 .nav-links a:hover {
-  color: #fff;
+  color: var(--accent);
 }
 
 .nav-cta {
@@ -101,11 +104,11 @@ body {
   align-items: center;
   gap: 0.45rem;
   cursor: pointer;
-  color: var(--ice);
+  color: var(--text);
   font-size: 0.85rem;
   font-weight: 600;
   padding: 0.35rem 0.65rem;
-  border: 1px solid rgba(169, 203, 238, 0.35);
+  border: 1px solid var(--line);
   border-radius: 6px;
 }
 
@@ -121,8 +124,8 @@ body {
 
 .lang-menu summary:hover,
 .lang-menu[open] summary {
-  color: #fff;
-  border-color: rgba(169, 203, 238, 0.7);
+  color: var(--navy);
+  border-color: var(--accent);
 }
 
 .lang-menu ul {
