@@ -90,6 +90,26 @@ body {
   background: #336cab;
 }
 
+.nav-lang {
+  display: inline-flex;
+  gap: 0.55rem;
+  margin-left: 0.5rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid rgba(169, 203, 238, 0.35);
+}
+
+.nav-lang a {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.nav-lang a.active {
+  color: #fff;
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Hero: photo with dark overlay; plain navy gradient if the photo is missing.
    The photo layer slowly drifts (CSS only); content rises once on load. */
 .hero {
