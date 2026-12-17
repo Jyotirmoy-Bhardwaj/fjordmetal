@@ -40,18 +40,18 @@ body {
 .hero::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -5%;
   background-image: url("img/hero.webp");
   background-size: cover;
   background-position: center;
-  animation: hero-zoom 36s ease-in-out infinite alternate;
+  animation: hero-zoom 26s ease-in-out infinite alternate;
 }
 
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, rgba(13, 43, 85, 0.82) 0%, rgba(8, 29, 60, 0.9) 100%);
+  background: linear-gradient(160deg, rgba(13, 43, 85, 0.72) 0%, rgba(8, 29, 60, 0.86) 100%);
 }
 
 .hero > * {
@@ -65,8 +65,8 @@ body {
 .hero-actions { animation-delay: 0.3s; }
 
 @keyframes hero-zoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.1); }
+  from { transform: scale(1.04) translateX(-1.5%); }
+  to { transform: scale(1.14) translateX(1.5%); }
 }
 
 @keyframes hero-rise {
