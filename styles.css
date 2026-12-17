@@ -417,6 +417,25 @@ footer a {
   }
 }
 
+/* RTL support (Arabic) */
+[dir="rtl"] .grades li {
+  padding: 0.75rem 1.7rem 0.75rem 0;
+}
+
+[dir="rtl"] .grades li::before {
+  left: auto;
+  right: 0.2rem;
+}
+
+[dir="rtl"] .nav-lang {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+  margin-right: 0.5rem;
+  padding-right: 0.9rem;
+  border-right: 1px solid rgba(169, 203, 238, 0.35);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
