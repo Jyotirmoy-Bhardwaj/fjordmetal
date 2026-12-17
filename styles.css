@@ -90,25 +90,99 @@ body {
   background: #336cab;
 }
 
-.nav-lang {
+/* Language dropdown (CSS-only, via <details>) */
+.lang-menu {
+  position: relative;
+}
+
+.lang-menu summary {
+  list-style: none;
   display: inline-flex;
-  gap: 0.55rem;
-  margin-left: 0.5rem;
-  padding-left: 0.9rem;
-  border-left: 1px solid rgba(169, 203, 238, 0.35);
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  color: var(--ice);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(169, 203, 238, 0.35);
+  border-radius: 6px;
 }
 
-.nav-lang a {
-  font-size: 0.8rem;
-  opacity: 0.75;
+.lang-menu summary::-webkit-details-marker {
+  display: none;
 }
 
-.nav-lang a.active {
+.lang-menu summary::after {
+  content: "▾";
+  font-size: 0.65rem;
+  opacity: 0.8;
+}
+
+.lang-menu summary:hover,
+.lang-menu[open] summary {
   color: #fff;
-  opacity: 1;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  border-color: rgba(169, 203, 238, 0.7);
 }
+
+.lang-menu ul {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 30;
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(8, 29, 60, 0.18);
+  min-width: 11.5rem;
+}
+
+.lang-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.lang-menu li a:hover {
+  background: var(--bg-alt);
+}
+
+.lang-menu li a.active {
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--bg-alt);
+}
+
+/* Inline SVG flags */
+.flag {
+  display: inline-block;
+  width: 1.3rem;
+  height: 0.95rem;
+  border-radius: 2px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  flex: none;
+}
+
+.flag-gb { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 16"><rect width="22" height="16" fill="%23012169"/><path d="M0,0 22,16 M22,0 0,16" stroke="%23fff" stroke-width="3.2"/><path d="M0,0 22,16 M22,0 0,16" stroke="%23C8102E" stroke-width="1.4"/><rect x="8.5" width="5" height="16" fill="%23fff"/><rect y="5.5" width="22" height="5" fill="%23fff"/><rect x="9.5" width="3" height="16" fill="%23C8102E"/><rect y="6.5" width="22" height="3" fill="%23C8102E"/></svg>'); }
+.flag-no { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 16"><rect width="22" height="16" fill="%23ba0c2f"/><rect x="5.5" width="4" height="16" fill="%23fff"/><rect y="6" width="22" height="4" fill="%23fff"/><rect x="6.5" width="2" height="16" fill="%2300205b"/><rect y="7" width="22" height="2" fill="%2300205b"/></svg>'); }
+.flag-se { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 16"><rect width="22" height="16" fill="%23006aa7"/><rect x="6" width="3" height="16" fill="%23fecc02"/><rect y="6.5" width="22" height="3" fill="%23fecc02"/></svg>'); }
+.flag-dk { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 16"><rect width="22" height="16" fill="%23c8102e"/><rect x="6" width="3" height="16" fill="%23fff"/><rect y="6.5" width="22" height="3" fill="%23fff"/></svg>'); }
+.flag-de { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 16"><rect width="22" height="5.33" fill="%23000"/><rect y="5.33" width="22" height="5.34" fill="%23dd0000"/><rect y="10.67" width="22" height="5.33" fill="%23ffce00"/></svg>'); }
+.flag-nl { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 16"><rect width="22" height="16" fill="%2321468b"/><rect width="22" height="10.67" fill="%23fff"/><rect width="22" height="5.33" fill="%23ae1c28"/></svg>'); }
+.flag-fr { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 16"><rect width="22" height="16" fill="%23ce1126"/><rect width="14.67" height="16" fill="%23fff"/><rect width="7.33" height="16" fill="%23002654"/></svg>'); }
+.flag-es { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 16"><rect width="22" height="16" fill="%23aa151b"/><rect y="4" width="22" height="8" fill="%23f1bf00"/></svg>'); }
+.flag-ae { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 16"><rect width="22" height="5.33" fill="%2300732f"/><rect y="5.33" width="22" height="5.34" fill="%23fff"/><rect y="10.67" width="22" height="5.33" fill="%23000"/><rect width="6" height="16" fill="%23ff0000"/></svg>'); }
 
 /* Hero: photo with dark overlay; plain navy gradient if the photo is missing.
    The photo layer slowly drifts (CSS only); content rises once on load. */
@@ -427,13 +501,9 @@ footer a {
   right: 0.2rem;
 }
 
-[dir="rtl"] .nav-lang {
-  margin-left: 0;
-  padding-left: 0;
-  border-left: none;
-  margin-right: 0.5rem;
-  padding-right: 0.9rem;
-  border-right: 1px solid rgba(169, 203, 238, 0.35);
+[dir="rtl"] .lang-menu ul {
+  right: auto;
+  left: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
